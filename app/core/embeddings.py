@@ -2,8 +2,8 @@
 
 from functools import lru_cache
 
-from langchain_openai import OpenAIEmbeddings
-
+# from langchain_openai import OpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from app.config import get_settings
 from app.utils.logger import get_logger
 
@@ -11,7 +11,7 @@ logger = get_logger(__name__)
 
 
 @lru_cache
-def get_embeddings() -> OpenAIEmbeddings:
+def get_embeddings() -> GoogleGenerativeAIEmbeddings:
     """Get cached OpenAI embeddings instance.
 
     Returns:
@@ -20,9 +20,9 @@ def get_embeddings() -> OpenAIEmbeddings:
     settings = get_settings()
     logger.info(f"Initializing embeddings model: {settings.embedding_model}")
 
-    embeddings = OpenAIEmbeddings(
+    embeddings = GoogleGenerativeAIEmbeddings(
         model=settings.embedding_model,
-        openai_api_key=settings.openai_api_key,
+        openai_api_key=settings.GOOGLE_API_KEY,
     )
 
     logger.info("Embeddings model initialized successfully")

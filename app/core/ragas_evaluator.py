@@ -5,7 +5,9 @@ import time
 from typing import Any
 
 from datasets import Dataset
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+#from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
+
 from ragas import evaluate
 from ragas.metrics import answer_relevancy, faithfulness
 
@@ -35,16 +37,16 @@ class RAGASEvaluator:
         eval_embedding_model = self.settings.ragas_embedding_model or self.settings.embedding_model
 
         # Initialize LLM for evaluation
-        self.llm = ChatOpenAI(
+        self.llm = ChatGoogleGenerativeAI(
             model=eval_llm_model,
             temperature=eval_llm_temperature,
-            openai_api_key=self.settings.openai_api_key,
+            openai_api_key=self.settings.GOOGLE_API_KEY,
         )
 
         # Initialize embeddings for evaluation
-        self.embeddings = OpenAIEmbeddings(
+        self.embeddings = GoogleGenerativeAIEmbeddings(
             model=eval_embedding_model,
-            openai_api_key=self.settings.openai_api_key,
+            openai_api_key=self.settings.GOOGLE_API_KEY,
         )
 
         # Initialize metrics (reference-free only)

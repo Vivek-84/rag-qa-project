@@ -5,7 +5,10 @@ python-multipart
 
 # LangChain & AI
 langchain
-langchain-openai
+#langchain-openai #Open AI
+langchain-google-genai
+google-generativeai
+
 langchain-qdrant
 langchain-community
 langchain-text-splitters
@@ -30,3 +33,4 @@ langsmith==0.4.55
 httpx
 datasets
 ragas==0.3.7
+

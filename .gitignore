@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+
+# Virtual env
+venv/
+.env/
+
+# Environment files
+.env
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Docker
+*.tar
+
+# Vector DB / embeddings
+chroma_db/
+faiss_index/
+
+# OS
+.DS_Store
+Thumbs.db
