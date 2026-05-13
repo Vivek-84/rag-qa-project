@@ -31,3 +31,9 @@ faiss_index/
 # OS
 .DS_Store
 Thumbs.db
+
+##files
+.github/workflows/deploy.yml
+.github/workflows/claude.yml
+.github/workflows/claude-code-review.yml
+.github/ISSUE_TEMPLATE
